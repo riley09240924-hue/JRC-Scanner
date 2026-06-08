@@ -56,6 +56,9 @@ if uploaded_file is not None:
         gray = cv2.cvtColor(warped, cv2.COLOR_BGR2GRAY)
         blurred = cv2.GaussianBlur(gray, (5, 5), 0)
         _, binary = cv2.threshold(blurred, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+
+        # 🌟 新增這行：強制將定位點 (pad_y) 以下的區域塗黑，杜絕下半部金屬干擾
+        binary[pad_y:, :] = 0
         
         contours, _ = cv2.findContours(binary, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
         clean_binary = np.zeros_like(binary) 
